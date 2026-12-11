@@ -1,0 +1,5 @@
+# Temporary installation-only egress. Launcher restores the internal-only network
+# before any personal prompt or Telegram polling; weights persist in the same volume.
+services:
+  ollama:
+    networks: [local_ai, default]

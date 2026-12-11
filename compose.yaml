@@ -1,0 +1,33 @@
+name: personal-contact-intelligence
+services:
+  db:
+    image: postgres:17-alpine@sha256:742f40ea20b9ff2ff31db5458d127452988a2164df9e17441e191f3b72252193
+    environment:
+      POSTGRES_DB: pcintel
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local_demo_password}
+    ports:
+      - "127.0.0.1:15432:5432"
+    volumes:
+      - pcintel_db:/var/lib/postgresql/data
+      - ./docker/init-db.sh:/docker-entrypoint-initdb.d/10-app-user.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d pcintel"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  bot:
+    build: .
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg://pcintel:local_demo_password@db:5432/pcintel}
+      BOT_TOKEN: ${BOT_TOKEN:-}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+volumes:
+  pcintel_db:
+

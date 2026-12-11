@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "personal-contact-intelligence"
+version = "0.1.0"
+description = "Telegram-first owner-scoped contact knowledge base"
+requires-python = ">=3.12"
+dependencies = [
+  "aiogram>=3.20,<4", "SQLAlchemy>=2.0,<2.1", "alembic>=1.15,<2",
+  "psycopg[binary]>=3.2,<4", "vobject>=0.9.9,<1", "phonenumbers>=9,<10",
+  "openpyxl>=3.1,<4", "rapidfuzz>=3.12,<4", "anyascii>=0.3,<1",
+  "ijson>=3.3,<4", "httpx>=0.28,<1", "pydantic>=2.10,<3",
+  "python-dotenv>=1.1,<2", "defusedxml>=0.7,<1", "snowballstemmer>=3,<4",
+  "APScheduler==3.11.3", "tzdata==2026.5"
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3,<10", "pytest-asyncio>=1,<2", "ruff>=0.11,<1", "mypy>=1.15,<2", "types-openpyxl", "types-python-dateutil"]
+
+[project.scripts]
+pcintel = "pcintel.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["pcintel*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 110
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+check_untyped_defs = true
+

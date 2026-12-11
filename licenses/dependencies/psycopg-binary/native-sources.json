@@ -1,0 +1,64 @@
+{
+  "checked": "2026-10-10",
+  "wheel": "psycopg_binary-3.3.6-cp314-cp314-win_amd64",
+  "runtime": {
+    "libpq": 180004,
+    "openssl": "OpenSSL 3.6.4 25 Aug 2026"
+  },
+  "files": [
+    {
+      "file": "native-libpq-18.4-COPYRIGHT.txt",
+      "source": "https://raw.githubusercontent.com/postgres/postgres/REL_18_4/COPYRIGHT",
+      "sha256": "3d6af92ff8a4c2cdf69afb1cf44edea727922f5cd0cf8b5f72b11cdecac8fdfd"
+    },
+    {
+      "file": "native-openssl-3.6.4-LICENSE.txt",
+      "source": "https://raw.githubusercontent.com/openssl/openssl/openssl-3.6.4/LICENSE.txt",
+      "sha256": "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a"
+    },
+    {
+      "file": "native-openssl-3.6.4-COPYRIGHT.txt",
+      "source": "https://raw.githubusercontent.com/openssl/openssl/openssl-3.6.4/crypto/cversion.c",
+      "scope": "unchanged leading copyright/license notice only",
+      "sha256": "08df90676f53abf4c21c71c44f6e290ab467a958d3ee6e11bbc72bb794422992"
+    },
+    {
+      "file": "native-libpq-18.6-COPYRIGHT.txt",
+      "source": "https://raw.githubusercontent.com/postgres/postgres/REL_18_6/COPYRIGHT",
+      "sha256": "3d6af92ff8a4c2cdf69afb1cf44edea727922f5cd0cf8b5f72b11cdecac8fdfd",
+      "platform": "Linux built app image"
+    },
+    {
+      "file": "native-openssl-3.5.8-LICENSE.txt",
+      "source": "https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.8/LICENSE.txt",
+      "sha256": "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a",
+      "platform": "Linux built app image"
+    },
+    {
+      "file": "native-openssl-3.5.8-COPYRIGHT.txt",
+      "source": "https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.8/crypto/cversion.c",
+      "sha256": "08df90676f53abf4c21c71c44f6e290ab467a958d3ee6e11bbc72bb794422992",
+      "scope": "unchanged leading copyright/license notice only",
+      "platform": "Linux built app image"
+    }
+  ],
+  "scope": "Observed Windows and Linux libpq/OpenSSL versions and corresponding primary tag-specific notices. Other bundled native libraries and container OS packages not fully inspected; not a complete native SBOM.",
+  "platforms": {
+    "windows_cp314_win_amd64": {
+      "wheel": "psycopg_binary-3.3.6-cp314-cp314-win_amd64",
+      "runtime": {
+        "libpq": 180004,
+        "openssl": "OpenSSL 3.6.4 25 Aug 2026"
+      },
+      "evidence": "Actual installed distributions, psycopg.pq.version(), ctypes libcrypto.OpenSSL_version(0), DLL file inventory"
+    },
+    "linux_app_image": {
+      "psycopg": "3.3.6",
+      "runtime": {
+        "libpq": 180006,
+        "openssl": "OpenSSL 3.5.8 25 Aug 2026"
+      },
+      "evidence": "Root engineer executed inspection inside actual built Linux app image and reported runtime values on 2026-10-10"
+    }
+  }
+}
